@@ -21,6 +21,22 @@
             50% { transform: scale(1.05); }
             100% { transform: scale(1); opacity: 1; }
         }
+        
+        @keyframes flipCard {
+            0% {
+                transform: perspective(1000px) rotateX(0deg);
+            }
+            50% {
+                transform: perspective(1000px) rotateX(180deg); /* 반 바퀴 아래로 뒤집히는 중 */
+            }
+            100% {
+                transform: perspective(1000px) rotateX(360deg); /* 완전히 아래로 돌아서 제자리로 컴백 */
+            }
+        }
+        .flip-card {
+            animation: flipCard 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
         .correct-flash {
             animation: correctBg 0.5s ease-out;
         }
@@ -86,7 +102,7 @@
             </button>
 
             <!-- 정답 제출 아래에 추가된 민준이 이름 표기 -->
-            <div class="text-xs text-indigo-400 mt-3 font-semibold tracking-widest uppercase">
+            <div id="dev-name" class="text-xs text-indigo-400 mt-3 font-semibold tracking-widest uppercase cursor-pointer hover:text-indigo-600 hover:scale-105 active:scale-95 transition-all duration-200 select-none">
                 ⚡ 멋진 개발자: 승재 ⚡
             </div>
         </div>
@@ -207,6 +223,20 @@
         const modalRestartBtn = document.getElementById('modal-restart-btn');
         const modalWrongBtn = document.getElementById('modal-wrong-btn');
         const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        const devName = document.getElementById('dev-name');
+        const gameCard = document.getElementById('game-card');
+
+        devName.addEventListener('click', () => {
+            // 기존 애니메이션 클래스 제거
+            gameCard.classList.remove('bounce-in', 'flip-card');
+            
+            // 리플로우 트리거로 애니메이션 초기화
+            void gameCard.offsetWidth; 
+            
+            // 뒤집기 애니메이션 추가
+            gameCard.classList.add('flip-card');
+        });
 
         // 1. 문제 생성기
         function generateProblem() {
